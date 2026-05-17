@@ -1,0 +1,315 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For You ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(to bottom, #ffe4ec, #fff5f7, #ffffff);
+      color: #444;
+      overflow-x: hidden;
+    }
+
+    .hearts {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .heart {
+      position: absolute;
+      color: rgba(255, 105, 180, 0.3);
+      animation: float 8s linear infinite;
+      font-size: 24px;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(100vh) scale(0.5);
+        opacity: 0;
+      }
+      20% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-120vh) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .hero-card {
+      background: rgba(255,255,255,0.65);
+      backdrop-filter: blur(14px);
+      padding: 60px 40px;
+      border-radius: 35px;
+      max-width: 850px;
+      box-shadow: 0 15px 40px rgba(255, 105, 180, 0.15);
+      border: 1px solid rgba(255,255,255,0.6);
+    }
+
+    h1 {
+      font-size: 4rem;
+      color: #ff4f87;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 1.3rem;
+      line-height: 1.8;
+      color: #555;
+    }
+
+    .btn {
+      margin-top: 35px;
+      padding: 15px 35px;
+      border: none;
+      border-radius: 999px;
+      background: #ff5c93;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s ease;
+      box-shadow: 0 10px 25px rgba(255,92,147,0.3);
+    }
+
+    .btn:hover {
+      transform: scale(1.06);
+      background: #ff3f7d;
+    }
+
+    .section {
+      padding: 100px 20px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 3rem;
+      color: #ff4f87;
+      margin-bottom: 60px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.75);
+      border-radius: 30px;
+      padding: 35px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      transition: 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+    }
+
+    .emoji {
+      font-size: 3rem;
+      margin-bottom: 20px;
+    }
+
+    .card h3 {
+      color: #ff4f87;
+      margin-bottom: 15px;
+      font-size: 1.6rem;
+    }
+
+    .card p {
+      line-height: 1.8;
+    }
+
+    .letter-box {
+      max-width: 900px;
+      margin: auto;
+      background: rgba(255,255,255,0.7);
+      padding: 50px;
+      border-radius: 35px;
+      box-shadow: 0 15px 40px rgba(255, 105, 180, 0.12);
+      text-align: center;
+    }
+
+    .letter-placeholder {
+      margin-top: 30px;
+      background: rgba(255,255,255,0.8);
+      padding: 40px;
+      border-radius: 25px;
+      font-size: 1.1rem;
+      line-height: 2;
+      color: #666;
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-style: italic;
+    }
+
+    footer {
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .footer-text {
+      display: inline-block;
+      background: rgba(255,255,255,0.7);
+      padding: 20px 35px;
+      border-radius: 999px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      font-size: 1.1rem;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 2.8rem;
+      }
+
+      .hero p {
+        font-size: 1.05rem;
+      }
+
+      .section-title {
+        font-size: 2.2rem;
+      }
+    }
+  </style></head>
+<body>  <div class="hearts" id="hearts"></div>  <div class="container"><section class="hero">
+  <div class="hero-card">
+    <h1>Hey Pragya ❤️</h1>
+
+    <p>
+      I know past couple of days hasn’t been easy for you...<br>
+      so I made this tiny little space just for you.(and scroll down 🐥)
+    </p>
+
+    <button class="btn" onclick="openLetter()">
+      Open Your Letter 💌
+    </button>
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="section-title">Little reminders for you kajuu 🌸</h2>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="emoji">💖</div>
+      <h3>You matter</h3>
+      <p>
+        More than you realize. Your existence makes ordinary days feel warm and special.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🌷</div>
+      <h3>You are loved</h3>
+      <p>
+        Even on hard days. Even when your mind tells you otherwise. You are deeply loved.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">☁️</div>
+      <h3>You deserve softness</h3>
+      <p>
+        Rest a little. Smile slowly. Let yourself breathe. The world can wait.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<section class="section" id="letterSection" style="display:none; animation: fadeIn 1s ease;">
+  <div class="letter-box">
+    <h2 class="section-title">A little letter for you 💌</h2>
+
+    <div class="letter-placeholder" id="letter">
+      Honestly, after everything that happened, one thing I realized again is that you are genuinely one of the best people I’ve ever had in my life.<br><br>
+
+Yes, we both have our triggers, and sometimes when we get hurt we react in the wrong ways, but that still doesn’t change how important you are to me.<br><br>
+
+You’re the only person who made me feel things this deeply. The way I care for you, think about you, miss you, and love you is something I’ve never felt for anyone else before.<br><br>
+
+You’re not just my girlfriend to me, you genuinely became a part of my heart and my everyday life. Even your smallest things matter to me because you matter to me that much.<br><br>
+
+And honestly, no matter how many ups and downs we go through, one thing never changes in my mind, you are still the best girl I could ever ask for, and I feel lucky that out of all people, I got to love someone like you. ❤️ </div> </div> </section>
+
+<footer>
+  <div class="footer-text">
+    Somewhere in the universe, your smile is my favorite thing 🌙
+  </div>
+</footer>
+
+  </div>  <script>
+    const heartsContainer = document.getElementById('hearts');
+
+    for (let i = 0; i < 25; i++) {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerHTML = '❤';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
+      heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+      heart.style.animationDelay = Math.random() * 5 + 's';
+      heartsContainer.appendChild(heart);
+    }
+
+    function openLetter() {
+      const hero = document.querySelector('.hero');
+      const reminderSection = document.querySelector('.section');
+      const letterSection = document.getElementById('letterSection');
+
+      hero.style.display = 'none';
+      reminderSection.style.display = 'none';
+      letterSection.style.display = 'block';
+
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    }
+  </script></body>
+</html>
